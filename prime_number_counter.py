@@ -1,6 +1,9 @@
+import csv
+import math
+import os
+import sys
 import time
 from multiprocessing import Pool
-import os
 
 def is_prime(n: int) -> bool:
     # remove easy cases first
@@ -53,31 +56,70 @@ def count_parallel(all_chunks: list[tuple[int, int]], n_cores: int) -> int:
         total = sum(counts)                                 # add up the answers
     return total
 
+def count_serial(all_chunks: list[tuple[int, int]]) -> int:
+    # Count primes in all chunks on one core one chunk after another.
+    total = 0
+    for chunk in all_chunks:
+        total += count_chunks(chunk)
+    return total
+
 
 # written by Claude and modified by Eleanor Conner
 
+def save_result(row: dict, path: str) -> None:
+    # Write one run's results to its own CSV file
+    os.makedirs("results", exist_ok=True)       # create results/ if it doesn't exist
+    with open(path, "w", newline="") as f:      # "w" = write a new file
+        writer = csv.DictWriter(f, fieldnames=list(row.keys()))
+        writer.writeheader()                    # first line: column names
+        writer.writerow(row)                    # second line: this run's numbers
+
+
 if __name__ == "__main__":
-    N = 4_000_000          # count primes below this number
-    CHUNK_SIZE = 100_000   # numbers per chunk
-    N_CORES = int(os.environ.get("SLURM_CPUS_PER_TASK", "1"))    
+    t_start = time.perf_counter()
 
+    # --- settings ---
+    N = int(sys.argv[1]) if len(sys.argv) > 1 else 4_000_000
+    CHUNK_SIZE = 100_000
+    N_CORES = int(os.environ.get("SLURM_CPUS_PER_TASK", "1"))
+    JOB_ID = os.environ.get("SLURM_JOB_ID", "local")
+
+    # --- serial section 1: set up the work ---
     all_chunks = make_chunks(N, CHUNK_SIZE)
+    t_setup_done = time.perf_counter()
 
-    # --- serial version: one core counts every chunk, one after another ---
-    t0 = time.perf_counter()
-    serial_total = 0
-    for chunk in all_chunks:
-        serial_total += count_chunks(chunk)
-    serial_time = time.perf_counter() - t0
+    # --- parallelizable section: count the primes ---
+    if N_CORES == 1:
+        total = count_serial(all_chunks)            # true serial baseline, no Pool
+    else:
+        total = count_parallel(all_chunks, N_CORES)
+    t_count_done = time.perf_counter()
 
-    # --- parallel version: N_CORES workers share the same chunks ---
-    t0 = time.perf_counter()
-    parallel_total = count_parallel(all_chunks, N_CORES)
-    parallel_time = time.perf_counter() - t0
+    # --- serial section 2: compare with the Prime Number Theorem ---
+    estimate = N / math.log(N)
+    percent_off = 100 * (total - estimate) / total
+    t_end = time.perf_counter()
 
-    print(f"Serial:   {serial_total:,} primes in {serial_time:.2f} s")
-    print(f"Parallel: {parallel_total:,} primes in {parallel_time:.2f} s  ({N_CORES} cores)")
-    print(f"Same answer? {serial_total == parallel_total}")
-    print(f"Speedup: {serial_time / parallel_time:.2f}x")
+    row = {
+        "job_id": JOB_ID,
+        "n_cores": N_CORES,
+        "N": N,
+        "chunk_size": CHUNK_SIZE,
+        "prime_count": total,
+        "pnt_estimate": round(estimate),
+        "time_setup_s": round(t_setup_done - t_start, 6),
+        "time_count_s": round(t_count_done - t_setup_done, 6),
+        "time_finish_s": round(t_end - t_count_done, 6),
+        "time_total_s": round(t_end - t_start, 6),
+    }
+    save_result(row, f"results/timing_{JOB_ID}.csv")
+
+    print(f"Job {JOB_ID}: N = {N:,}, cores = {N_CORES}")
+    print(f"Primes below N:        {total:,}")
+    print(f"N / ln N estimate:     {estimate:,.0f}  ({percent_off:.1f}% below the true count)")
+    print(f"Setup time:            {row['time_setup_s']:.6f} s")
+    print(f"Counting time:         {row['time_count_s']:.3f} s")
+    print(f"Finish time:           {row['time_finish_s']:.6f} s")
+    print(f"Total time:            {row['time_total_s']:.3f} s")
 
 # end of Claude section
