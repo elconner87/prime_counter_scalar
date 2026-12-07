@@ -1,5 +1,6 @@
 import time
 from multiprocessing import Pool
+import os
 
 def is_prime(n: int) -> bool:
     # remove easy cases first
@@ -47,7 +48,7 @@ def count_chunks(chunk: tuple[int, int]) -> int:
 
 def count_parallel(all_chunks: list[tuple[int, int]], n_cores: int) -> int:
     # written by Claude and modified for this project by Eleanor Conner
-    with Pool(processes = n_cores) as pool:                 
+    with Pool(processes=n_cores) as pool:                 
         counts = pool.imap_unordered(count_chunks, all_chunks)   # hand out chunks, one at a time
         total = sum(counts)                                 # add up the answers
     return total
@@ -58,7 +59,7 @@ def count_parallel(all_chunks: list[tuple[int, int]], n_cores: int) -> int:
 if __name__ == "__main__":
     N = 4_000_000          # count primes below this number
     CHUNK_SIZE = 100_000   # numbers per chunk
-    N_CORES = 4            # how many worker processes to use
+    N_CORES = int(os.environ.get("SLURM_CPUS_PER_TASK", "1"))    
 
     all_chunks = make_chunks(N, CHUNK_SIZE)
 
