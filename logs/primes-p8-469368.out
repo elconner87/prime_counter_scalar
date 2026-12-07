@@ -1,0 +1,8 @@
+Job ID: 469368   Host: gl3021.arc-ts.umich.edu   Cores: 8   N: 50000000
+Job 469368: N = 50,000,000, cores = 8
+Primes below N:        3,001,134
+N / ln N estimate:     2,820,471  (6.0% below the true count)
+Setup time:            0.000128 s
+Counting time:         77.956 s
+Finish time:           0.000009 s
+Total time:            77.956 s

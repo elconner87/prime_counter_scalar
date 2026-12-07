@@ -1,0 +1,2 @@
+job_id,n_cores,N,chunk_size,prime_count,pnt_estimate,time_setup_s,time_count_s,time_finish_s,time_total_s
+469373,32,50000000,100000,3001134,2820471,0.00013,21.361765,1e-05,21.361905

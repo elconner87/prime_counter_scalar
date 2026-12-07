@@ -1,0 +1,5 @@
+Job ID: 467572   Host: gl3049.arc-ts.umich.edu   Cores: 4
+Serial:   283,146 primes in 16.11 s
+Parallel: 283,146 primes in 4.38 s  (4 cores)
+Same answer? True
+Speedup: 3.68x

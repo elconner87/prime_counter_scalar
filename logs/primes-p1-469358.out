@@ -1,0 +1,8 @@
+Job ID: 469358   Host: gl3044.arc-ts.umich.edu   Cores: 1   N: 50000000
+Job 469358: N = 50,000,000, cores = 1
+Primes below N:        3,001,134
+N / ln N estimate:     2,820,471  (6.0% below the true count)
+Setup time:            0.000147 s
+Counting time:         639.639 s
+Finish time:           0.000009 s
+Total time:            639.639 s

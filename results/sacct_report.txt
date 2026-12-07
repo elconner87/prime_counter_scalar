@@ -1,0 +1,65 @@
+JobID                JobName  AllocCPUS      State    Elapsed   TotalCPU     MaxRSS        NodeList 
+------------ --------------- ---------- ---------- ---------- ---------- ---------- --------------- 
+467572           primes-test          4  COMPLETED   00:00:23  00:33.474                     gl3049 
+467572.batch           batch          4  COMPLETED   00:00:23  00:33.474     35204K          gl3049 
+467572.exte+          extern          4  COMPLETED   00:00:23   00:00:00                     gl3049 
+469358             primes-p1          1  COMPLETED   00:10:42  10:37.853                     gl3044 
+469358.batch           batch          1  COMPLETED   00:10:42  10:37.853     31748K          gl3044 
+469358.exte+          extern          1  COMPLETED   00:10:42   00:00:00                     gl3044 
+469359             primes-p1          1  COMPLETED   00:10:12  10:09.631                     gl3047 
+469359.batch           batch          1  COMPLETED   00:10:12  10:09.631     30872K          gl3047 
+469359.exte+          extern          1  COMPLETED   00:10:12   00:00:00                     gl3047 
+469360             primes-p1          1  COMPLETED   00:10:31  10:28.289                     gl3044 
+469360.batch           batch          1  COMPLETED   00:10:31  10:28.289     30204K          gl3044 
+469360.exte+          extern          1  COMPLETED   00:10:31   00:00:00                     gl3044 
+469361             primes-p2          2  COMPLETED   00:05:12  10:14.438                     gl3021 
+469361.batch           batch          2  COMPLETED   00:05:12  10:14.438     31588K          gl3021 
+469361.exte+          extern          2  COMPLETED   00:05:12   00:00:00                     gl3021 
+469362             primes-p2          2  COMPLETED   00:05:11  10:13.425                     gl3021 
+469362.batch           batch          2  COMPLETED   00:05:11  10:13.425     30252K          gl3021 
+469362.exte+          extern          2  COMPLETED   00:05:11   00:00:00                     gl3021 
+469363             primes-p2          2  COMPLETED   00:05:10  10:13.940                     gl3047 
+469363.batch           batch          2  COMPLETED   00:05:10  10:13.940     30616K          gl3047 
+469363.exte+          extern          2  COMPLETED   00:05:10   00:00:00                     gl3047 
+469364             primes-p4          4  COMPLETED   00:02:37  10:13.876                     gl3087 
+469364.batch           batch          4  COMPLETED   00:02:37  10:13.876     32044K          gl3087 
+469364.exte+          extern          4  COMPLETED   00:02:37   00:00:00                     gl3087 
+469365             primes-p4          4  COMPLETED   00:02:36  10:12.047                     gl3049 
+469365.batch           batch          4  COMPLETED   00:02:36  10:12.047     30880K          gl3049 
+469365.exte+          extern          4  COMPLETED   00:02:36   00:00:00                     gl3049 
+469366             primes-p4          4  COMPLETED   00:02:36  10:12.358                     gl3049 
+469366.batch           batch          4  COMPLETED   00:02:36  10:12.358     30728K          gl3049 
+469366.exte+          extern          4  COMPLETED   00:02:36   00:00:00                     gl3049 
+469367             primes-p8          8  COMPLETED   00:01:20  10:14.324                     gl3021 
+469367.batch           batch          8  COMPLETED   00:01:20  10:14.324     30800K          gl3021 
+469367.exte+          extern          8  COMPLETED   00:01:20   00:00:00                     gl3021 
+469368             primes-p8          8  COMPLETED   00:01:20  10:13.675                     gl3021 
+469368.batch           batch          8  COMPLETED   00:01:20  10:13.675     30892K          gl3021 
+469368.exte+          extern          8  COMPLETED   00:01:20   00:00:00                     gl3021 
+469369             primes-p8          8  COMPLETED   00:01:20  10:09.642                     gl3024 
+469369.batch           batch          8  COMPLETED   00:01:20  10:09.642     37764K          gl3024 
+469369.exte+          extern          8  COMPLETED   00:01:20   00:00:00                     gl3024 
+469370            primes-p16         16  COMPLETED   00:00:43  10:12.229                     gl3028 
+469370.batch           batch         16  COMPLETED   00:00:43  10:12.229     51928K          gl3028 
+469370.exte+          extern         16  COMPLETED   00:00:43   00:00:00                     gl3028 
+469371            primes-p16         16  COMPLETED   00:00:41  10:13.170                     gl3028 
+469371.batch           batch         16  COMPLETED   00:00:41  10:13.170     37808K          gl3028 
+469371.exte+          extern         16  COMPLETED   00:00:41   00:00:00                     gl3028 
+469372            primes-p16         16  COMPLETED   00:00:42  10:16.630                     gl3060 
+469372.batch           batch         16  COMPLETED   00:00:42  10:16.630     56560K          gl3060 
+469372.exte+          extern         16  COMPLETED   00:00:42   00:00:00                     gl3060 
+469373            primes-p32         32  COMPLETED   00:00:23  10:18.557                     gl3193 
+469373.batch           batch         32  COMPLETED   00:00:23  10:18.557     82728K          gl3193 
+469373.exte+          extern         32  COMPLETED   00:00:23   00:00:00                     gl3193 
+469374            primes-p32         32  COMPLETED   00:00:23  10:25.548                     gl3208 
+469374.batch           batch         32  COMPLETED   00:00:23  10:25.548     81228K          gl3208 
+469374.exte+          extern         32  COMPLETED   00:00:23   00:00:00                     gl3208 
+469375            primes-p32         32  COMPLETED   00:00:22  10:24.933                     gl3060 
+469375.batch           batch         32  COMPLETED   00:00:22  10:24.933     64652K          gl3060 
+469375.exte+          extern         32  COMPLETED   00:00:22   00:00:00                     gl3060 
+469376           primes-size          1  COMPLETED   00:01:26  01:24.154                     gl3047 
+469376.batch           batch          1  COMPLETED   00:01:26  01:24.154     30352K          gl3047 
+469376.exte+          extern          1  COMPLETED   00:01:26   00:00:00                     gl3047 
+469377           primes-size          1  COMPLETED   00:03:46  03:44.563                     gl3062 
+469377.batch           batch          1  COMPLETED   00:03:46  03:44.563     31504K          gl3062 
+469377.exte+          extern          1  COMPLETED   00:03:46   00:00:00                     gl3062 

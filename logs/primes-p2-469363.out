@@ -1,0 +1,8 @@
+Job ID: 469363   Host: gl3047.arc-ts.umich.edu   Cores: 2   N: 50000000
+Job 469363: N = 50,000,000, cores = 2
+Primes below N:        3,001,134
+N / ln N estimate:     2,820,471  (6.0% below the true count)
+Setup time:            0.000129 s
+Counting time:         307.680 s
+Finish time:           0.000008 s
+Total time:            307.680 s

@@ -1,0 +1,8 @@
+Job ID: 469376   Host: gl3047.arc-ts.umich.edu   Cores: 1   N: 12500000
+Job 469376: N = 12,500,000, cores = 1
+Primes below N:        818,703
+N / ln N estimate:     764,936  (6.6% below the true count)
+Setup time:            0.000052 s
+Counting time:         83.282 s
+Finish time:           0.000008 s
+Total time:            83.282 s

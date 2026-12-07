@@ -1,0 +1,8 @@
+Job ID: 469373   Host: gl3193.arc-ts.umich.edu   Cores: 32   N: 50000000
+Job 469373: N = 50,000,000, cores = 32
+Primes below N:        3,001,134
+N / ln N estimate:     2,820,471  (6.0% below the true count)
+Setup time:            0.000130 s
+Counting time:         21.362 s
+Finish time:           0.000010 s
+Total time:            21.362 s
